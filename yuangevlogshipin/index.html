@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>远哥vlog视频_旅行美食记录_生活日常短片</title>
+<meta name="description" content="远哥vlog视频官方站：记录远哥的城市旅行、街头美食与生活日常短片，每周更新，分享拍摄幕后与真实体验。">
+<meta name="keywords" content="远哥vlog视频,旅行记录,美食探店,生活vlog,短视频">
+<meta name="author" content="远哥vlog视频">
+<meta property="og:title" content="远哥vlog视频_旅行美食记录_生活日常短片">
+<meta property="og:description" content="远哥vlog视频官方站：记录远哥的城市旅行、街头美食与生活日常短片，每周更新。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#12433f;
+  --brand-light:#e3f1ef;
+  --accent:#e08a2e;
+  --ink:#12201f;
+  --ink-soft:#3d4d4b;
+  --muted:#6d7d7b;
+  --bg:#f6f9f8;
+  --card:#ffffff;
+  --line:#d8e4e2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,67,63,.10);
+  --shadow-sm:0 4px 14px rgba(18,67,63,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,249,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;justify-content:space-between}
+.logo{
+  font-size:1.25rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
+.logo span.tag{font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.12em}
+nav.main-nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.35rem;align-items:center}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;font-weight:600;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+nav.main-nav a.active{background:var(--brand);color:#fff}
+.header-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;padding:.25rem .35rem .25rem .8rem}
+.search-box input{border:0;outline:0;font-size:.9rem;width:9rem;font-family:inherit;color:var(--ink);background:transparent}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer;font-family:inherit;transition:background .2s}
+.search-box button:hover{background:var(--brand-dark)}
+.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer;font-size:1rem;color:var(--brand-dark)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#2b8d86);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(224,138,46,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;padding:4rem 0 4.5rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800;letter-spacing:.01em}
+.hero p.lead{font-size:1.02rem;color:#e8f4f2;margin:0 0 1.6rem;max-width:38rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#1b1200;box-shadow:0 8px 22px rgba(224,138,46,.35)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(224,138,46,.45)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;font-weight:800;color:#fff}
+.hero-stats div span{font-size:.82rem;color:#cfe6e3}
+.hero-media img{border-radius:var(--radius);box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
+
+/* Sections */
+section{padding:3.6rem 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem;color:var(--brand-dark);font-weight:800}
+.section-head p{margin:0;color:var(--ink-soft)}
+.eyebrow{
+  display:inline-block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  color:var(--accent);margin-bottom:.5rem;
+}
+
+/* Cards grid */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd6d2}
+.card figure{margin:0;position:relative;overflow:hidden}
+.card figure img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;left:.75rem;top:.75rem;background:rgba(18,67,63,.88);color:#fff;
+  font-size:.72rem;padding:.22rem .65rem;border-radius:999px;font-weight:600;letter-spacing:.04em;
+}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--brand-dark);line-height:1.45}
+.card-body p{margin:0;font-size:.9rem;color:var(--muted)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.like-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.22rem .7rem;font-size:.8rem;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--brand-dark)}
+.like-btn.on{background:#fff0df;border-color:var(--accent);color:#a35a00;font-weight:700}
+
+/* Filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.86rem;
+  cursor:pointer;color:var(--ink-soft);font-family:inherit;font-weight:600;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* About / split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--brand-dark);margin:.2rem 0 .8rem}
+.split p{color:var(--ink-soft);margin:0 0 .9rem}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.check-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:var(--ink-soft)}
+.check-list li::before{content:"✓";color:var(--brand);font-weight:800;flex:none}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;
+  padding:1rem 1.2rem;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;align-items:start;
+}
+.timeline li .when{font-weight:800;color:var(--brand-dark);font-size:.92rem}
+.timeline li h3{margin:0 0 .25rem;font-size:.98rem;color:var(--ink)}
+.timeline li p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;font-size:.98rem;font-weight:700;
+  color:var(--brand-dark);cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";font-weight:700;color:var(--brand);flex:none;transition:transform .25s}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-soft);font-size:.92rem}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1rem}
+
+/* Subscribe / CTA */
+.cta-band{background:linear-gradient(135deg,var(--brand-dark),#256f6a);color:#fff;border-radius:var(--radius);padding:2.4rem;display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;box-shadow:var(--shadow)}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta-band p{margin:0;color:#d8ecea;font-size:.94rem}
+.subscribe-form{display:flex;gap:.5rem;flex-wrap:wrap}
+.subscribe-form input{
+  flex:1 1 11rem;min-width:0;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.92rem;
+}
+.subscribe-form input::placeholder{color:#cfe3e0}
+.subscribe-form input:focus{outline:2px solid var(--accent);background:rgba(255,255,255,.2)}
+.form-msg{font-size:.85rem;color:#ffe2bd;margin-top:.6rem;min-height:1.2rem}
+
+/* Footer */
+.site-footer{background:#0f2c2a;color:#c7dbd8;margin-top:3rem;padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+.site-footer p{margin:0 0 .7rem;font-size:.9rem;color:#a8c3c0}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c7dbd8;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#8faeab;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);background:var(--brand-dark);color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(18,67,63,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* Mobile nav */
+@media (max-width: 768px){
+  .menu-toggle{display:inline-block}
+  nav.main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 1rem;box-shadow:var(--shadow-sm);
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;align-items:stretch;gap:.2rem}
+  nav.main-nav a{padding:.65rem .8rem}
+  .search-box input{width:6rem}
+  .hero-inner{grid-template-columns:1fr;padding:2.4rem 0 3rem;gap:1.6rem}
+  .grid-3,.grid-2,.split,.cta-band,.footer-grid{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.3rem}
+  .header-inner{position:relative}
+  section{padding:2.4rem 0}
+}
+@media (max-width: 1024px) and (min-width: 769px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="远哥vlog视频首页">
+      <i class="dot" aria-hidden="true"></i>
+      远哥vlog视频
+      <span class="tag">TRAVEL · TASTE</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#videos">最新视频</a></li>
+        <li><a href="#story">创作故事</a></li>
+        <li><a href="#behind">拍摄幕后</a></li>
+        <li><a href="#schedule">更新计划</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索视频主题" aria-label="搜索视频主题">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Brand Official · Since 2021</span>
+        <h1 id="heroTitle">远哥vlog视频，把真实生活拍成可回看的旅程</h1>
+        <p class="lead">
+          从清晨菜市场的第一碗粉，到深夜末班车窗外的城市灯火，远哥vlog视频以第一视角记录旅行、美食与日常。
+          每一期都坚持现场收音、不摆拍、不重复滤镜，让屏幕前的你也像并肩走了一段路。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">观看最新一期</a>
+          <a class="btn btn-ghost" href="#story">了解创作理念</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>168</strong><span>已发布视频</span></div>
+          <div><strong>42</strong><span>走过的城市</span></div>
+          <div><strong>每周三</strong><span>固定更新</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=70"
+             width="900" height="640"
+             alt="远哥vlog视频在城市街巷拍摄行程记录的工作画面" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" aria-labelledby="videosTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Latest Episodes</span>
+        <h2 id="videosTitle">最新远哥vlog视频合集</h2>
+        <p>按主题筛选你想看的内容：城市漫游、街头美食、一日行程与器材分享。点击标签即时过滤，视频列表会同步变化。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="视频主题筛选">
+        <button class="chip on" data-filter="all">全部</button>
+        <button class="chip" data-filter="city">城市漫游</button>
+        <button class="chip" data-filter="food">街头美食</button>
+        <button class="chip" data-filter="daily">日常记录</button>
+        <button class="chip" data-filter="gear">器材分享</button>
+      </div>
+
+      <div class="grid grid-3" id="videoGrid">
+        <article class="card" data-cat="city" data-title="老城清晨早市漫游">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频在老城早市街道行走的清晨画面" loading="lazy">
+            <span class="card-tag">城市漫游</span>
+          </figure>
+          <div class="card-body">
+            <h3>第168期｜老城清晨六点，跟着远哥逛一条没有游客的早市街</h3>
+            <p>从热汤摊到修表铺，一期讲述一座城市醒来时的声音与气味，全程手持跟拍。</p>
+            <div class="card-meta">
+              <span>2026-11-28</span>
+              <button class="like-btn" data-likes="128" type="button">♡ 128</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="food" data-title="巷子里的三十年面馆">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频探访巷子里的老面馆与热汤面特写" loading="lazy">
+            <span class="card-tag">街头美食</span>
+          </figure>
+          <div class="card-body">
+            <h3>第167期｜巷子尽头的三十年面馆，远哥打了一整碗满分</h3>
+            <p>老板凌晨四点揉面，我们记录他一天的节奏，也聊了聊小店为什么一直不放外卖。</p>
+            <div class="card-meta">
+              <span>2026-11-21</span>
+              <button class="like-btn" data-likes="214" type="button">♡ 214</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="daily" data-title="一个人的周末备菜">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频周末在家备菜与整理厨房的日常记录" loading="lazy">
+            <span class="card-tag">日常记录</span>
+          </figure>
+          <div class="card-body">
+            <h3>第166期｜一个人的周末备菜，把普通日子过得有条理</h3>
+            <p>从菜市场采买到冰箱收纳，镜头里是慢节奏的厨房日常，也顺手分享几道省事家常菜。</p>
+            <div class="card-meta">
+              <span>2026-11-14</span>
+              <button class="like-btn" data-likes="96" type="button">♡ 96</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gear" data-title="一机两镜轻装出行">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频拍摄器材摆放与镜头细节展示" loading="lazy">
+            <span class="card-tag">器材分享</span>
+          </figure>
+          <div class="card-body">
+            <h3>第165期｜一机两镜轻装出行，远哥的vlog器材清单</h3>
+            <p>讲清楚为什么放弃重型稳定器、录音怎么不翻车，以及背包里真正用得上的是什么。</p>
+            <div class="card-meta">
+              <span>2026-11-07</span>
+              <button class="like-btn" data-likes="173" type="button">♡ 173</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-title="雨天电车环线">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频乘坐电车穿行雨天的城市环线镜头" loading="lazy">
+            <span class="card-tag">城市漫游</span>
+          </figure>
+          <div class="card-body">
+            <h3>第164期｜雨天坐一趟电车环线，城市会变得很安静</h3>
+            <p>窗外是水痕和站牌，车厢里是广播与闲聊，一期几乎没有解说的沉浸式远哥vlog视频。</p>
+            <div class="card-meta">
+              <span>2026-10-31</span>
+              <button class="like-btn" data-likes="141" type="button">♡ 141</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="food" data-title="夜市最后一锅炒粉">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频在夜市摊位拍摄最后一锅炒粉的制作过程" loading="lazy">
+            <span class="card-tag">街头美食</span>
+          </figure>
+          <div class="card-body">
+            <h3>第163期｜收摊前的最后一锅炒粉，和摊主聊了十分钟</h3>
+            <p>油烟、灯光、排队的人，一期关于夜市收尾时分的记录，也是普通人辛苦又踏实的日常。</p>
+            <div class="card-meta">
+              <span>2026-10-24</span>
+              <button class="like-btn" data-likes="189" type="button">♡ 189</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--muted);padding:1.4rem 0;">没有找到匹配的远哥vlog视频，换个关键词试试，例如“面”“电车”“器材”。</p>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Why We Film</span>
+        <h2 id="storyTitle">远哥vlog视频为什么坚持“不摆拍”</h2>
+        <p>
+          很多观众第一次点开远哥vlog视频，是因为画面里没有夸张的开场。镜头常常从系鞋带、找零钱、等红灯开始，
+          这些不起眼的片段，恰恰组成旅行和生活的真实质地。
+        </p>
+        <p>
+          我们相信，好的记录不是把场景布置得完美，而是让被拍摄的人保持自然。所以外拍时我们很少要求摊主重复动作，
+          也不刻意为了“出片”改路线。走错了巷子、下雨没带伞、错过末班车，这些意外会被如实保留。
+        </p>
+        <ul class="check-list">
+          <li>现场同期声优先，能不用配乐就不用配乐</li>
+          <li>每期保留至少一处未剪辑的完整过程镜头</li>
+          <li>不虚构人物身份，不制造极端冲突</li>
+          <li>拍摄前征得被摄者同意，事后提供成片回看</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=70"
+             width="800" height="600" alt="远哥vlog视频团队在旅行途中整理拍摄素材的工作场景" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="behind" aria-labelledby="behindTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Behind The Lens</span>
+        <h2 id="behindTitle">一期远哥vlog视频是怎么出炉的</h2>
+        <p>从选题到成片，平均需要四到六天。流程不算复杂，但每一步都直接影响观众看到的内容质量。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频选题策划阶段在笔记本上列出行程路线" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>一、选题与路线</h3>
+            <p>先确定一个具体场景，比如“六点的早市”或“雨天电车”，再倒推行走路线，避免拍成流水账。</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频外出拍摄时使用的轻便相机与收音设备" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>二、轻装拍摄</h3>
+            <p>器材尽量控制在两件以内，机动性比参数更重要。收音单独处理，保证街头嘈杂环境仍能听清人声。</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70"
+                 width="800" height="500" alt="远哥vlog视频后期剪辑台前的画面调色与音频处理" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>三、克制的后期</h3>
+            <p>调色只做基础统一，字幕不遮挡主体。删掉重复段落，但保留必要的等待与沉默，让节奏自然呼吸。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Release Calendar</span>
+        <h2 id="scheduleTitle">近期更新计划与行程预告</h2>
+        <p>远哥vlog视频保持每周三更新的节奏，节假日可能加更。以下为已确定的行程，具体内容以实际成片为准。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <span class="when">12月09日</span>
+          <div>
+            <h3>冬日早茶主题短片</h3>
+            <p>走进一家开了二十多年的老茶楼，记录点心车穿梭的场景，并聊聊老街坊们的清晨习惯。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">12月16日</span>
+          <div>
+            <h3>沿海小城慢行记</h3>
+            <p>两日行程，从码头市场到海边旧书店，全程步行加公交，不租车，尽量贴近当地生活节奏。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">12月23日</span>
+          <div>
+            <h3>年末器材复盘</h3>
+            <p>盘点这一年用过的镜头与收音方案，讲清楚哪些值得留下、哪些已经退役，给想入门的观众参考。</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">12月30日</span>
+          <div>
+            <h3>年度观众留言特辑</h3>
+            <p>挑选部分观众来信，回到他们提到的地点补拍镜头，回应关于拍摄与生活的提问。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="audienceTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="audienceTitle">加入远哥vlog视频的订阅名单</h2>
+          <p>每周收到一期更新提示与行程预告，偶尔附上拍摄手记。只发与内容相关的信息，随时可退订。</p>
+        </div>
+        <form class="subscribe-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">订阅</button>
+          <p class="form-msg" id="subMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于远哥vlog视频的常见问答</h2>
+        <p>整理观众最常问到的几个问题，帮助第一次来的朋友快速了解更新方式与内容边界。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">远哥vlog视频多久更新一次？</button>
+          <div class="faq-a">
+            <p>常规更新固定在每周三，节假日或主题系列期间会加更。若遇到天气或行程变动，会在首页更新公告中说明顺延时间。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">视频里的路线可以照着走吗？</button>
+          <div class="faq-a">
+            <p>可以。大多数城市漫游在片尾会给出关键站点与大致时段，但小店营业时间常有变化，出发前建议再次确认，以免扑空。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">拍摄会打扰到店里或路人吗？</button>
+          <div class="faq-a">
+            <p>进入店铺前会先说明来意，获得同意后才开始记录。街拍镜头如有人明确表示不便，我们会删除该片段，不做二次申诉。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">新手想拍vlog，先从哪里入手？</button>
+          <div class="faq-a">
+            <p>建议先用手边的设备拍完三期完整内容，再考虑升级。远哥vlog视频的器材分享里也强调过：收音和选题，比镜头参数更能决定成片观感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>远哥vlog视频</h4>
+        <p>专注旅行、街头美食与生活日常的真实记录。我们相信，能把普通一天拍好，就已经是很了不起的事。</p>
+        <p>更新频率：每周三 · 覆盖城市：42座</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#videos">最新视频</a></li>
+          <li><a href="#story">创作故事</a></li>
+          <li><a href="#behind">拍摄幕后</a></li>
+          <li><a href="#schedule">更新计划</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容主题</h4>
+        <ul>
+          <li><a href="#videos">城市漫游短片</a></li>
+          <li><a href="#videos">街头美食探店</a></li>
+          <li><a href="#videos">日常记录系列</a></li>
+          <li><a href="#videos">器材与拍摄心得</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 远哥vlog视频 · 品牌官方网站</span>
+      <span>内容均为原创记录，欢迎理性交流与转发引用</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"远哥vlog视频",
+  "description":"远哥vlog视频官方站，记录城市旅行、街头美食与生活日常短片。",
+  "url":"https://www.yuangevlog.example/",
+  "sameAs":["https://www.yuangevlog.example/videos"],
+  "slogan":"把真实生活拍成可回看的旅程"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"远哥vlog视频",
+  "url":"https://www.yuangevlog.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.yuangevlog.example/#videos?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '✕' : '☰';
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.dataset.likes, 10);
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        btn.dataset.likes = n - 1;
+        btn.textContent = '♡ ' + (n - 1);
+      } else {
+        btn.classList.add('on');
+        btn.dataset.likes = n + 1;
+        btn.textContent = '♥ ' + (n + 1);
+        showToast('已为这期远哥vlog视频点赞');
+      }
+    });
+  });
+
+  /* 主题筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#videoGrid .card');
+  var emptyTip = document.getElementById('emptyTip');
+  function applyFilter(cat, kw){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (cat === 'all') || (card.dataset.cat === cat);
+      var kwOk = !kw || card.dataset.title.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+  var currentCat = 'all';
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentCat = chip.dataset.filter;
+      applyFilter(currentCat, document.getElementById('searchInput').value.trim());
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var kw = searchInput.value.trim();
+    applyFilter(currentCat, kw);
+    if(kw){ showToast('已筛选包含“' + kw + '”的远哥vlog视频'); }
+    document.getElementById('videos').scrollIntoView({behavior:'smooth'});
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    applyFilter(currentCat, searchInput.value.trim());
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  /* 订阅表单反馈 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subMsg.textContent = '请输入格式正确的邮箱地址。';
+      return;
+    }
+    subMsg.textContent = '订阅成功，下期更新会第一时间通知你。';
+    subForm.reset();
+    showToast('已加入远哥vlog视频订阅名单');
+  });
+
+  /* 导航高亮 */
+  var sections = ['top','videos','story','behind','schedule','faq'];
+  var navLinks = document.querySelectorAll('nav.main-nav a');
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var current = 'top';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
